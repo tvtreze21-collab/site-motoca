@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Motoca | Uma força na caixinha</title>
+<style>
+:root{--bg:#101010;--panel:#191919;--line:#303030;--text:#f5f5f5;--muted:#aaa;--accent:#f4c928}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,Helvetica,sans-serif}
+main{width:min(100% - 32px,470px);margin:0 auto;padding:30px 0 38px}
+header{text-align:center;padding:8px 8px 22px}
+.mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #555;border-radius:50%;font-size:21px;margin-bottom:12px}
+.eyebrow{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
+h1{font-size:35px;letter-spacing:1px;margin:8px 0;font-weight:850}
+h1 span{color:var(--accent)}
+.intro{color:#c7c7c7;font-size:14px;line-height:1.6;max-width:340px;margin:0 auto}
+.gif{width:100%;max-height:390px;object-fit:contain;background:#080808;border-radius:14px;display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:19px;margin-top:14px}
+h2{font-size:17px;margin:0 0 8px;font-weight:750}
+p{font-size:13px;line-height:1.6;color:#c7c7c7;margin:7px 0}
+.pix{width:100%;border:0;border-radius:9px;background:var(--accent);color:#151515;font-weight:800;font-size:15px;padding:15px;margin-top:12px;cursor:pointer}
+.status,.small{font-size:11px;color:var(--muted);text-align:center}
+.support{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
+.support strong{font-size:15px;white-space:nowrap;color:#fff}
+.support span{font-size:12px;color:var(--muted)}
+.services{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.tag{font-size:12px;color:#ddd;border:1px solid #414141;border-radius:20px;padding:7px 10px}
+.whatsapp{display:block;text-decoration:none;text-align:center;background:#f0f0f0;color:#111;font-weight:800;font-size:14px;padding:14px;border-radius:9px;margin-top:14px}
+.video-placeholder{border:1px dashed #555;border-radius:10px;padding:22px 14px;text-align:center;color:#aaa;font-size:12px;margin-top:12px}
+footer{text-align:center;color:#777;font-size:11px;padding:22px 8px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="mark">🏍️</div>
+  <div class="eyebrow">Entrega com respeito e bom humor</div>
+  <h1>CAIXINHA <span>MOTOCA</span></h1>
+  <p class="intro">Seu pedido chegou! Se quiser fortalecer o entregador com uma caixinha, qualquer valor já faz diferença. Obrigado pela moral. 🤝</p>
+</header>
+
+<img class="gif" src="motoboy-festa.gif" alt="GIF divertido">
+
+<section class="card">
+  <h2>Uma força na caixinha</h2>
+  <p>Curtiu a entrega? Toque abaixo para copiar o Pix e contribuir com o valor que quiser. É totalmente voluntário.</p>
+  <button class="pix" id="copyPix">COPIAR PIX</button>
+  <p class="status" id="copyStatus">Copie e cole no aplicativo do seu banco.</p>
+</section>
+
+<section class="card">
+  <h2>Problema com seu pedido?</h2>
+  <p>Se houver algum problema com o pedido feito pela 99Food, entre em contato com o suporte da plataforma:</p>
+  <div class="support"><span>Central de atendimento 99Food</span><strong>4020-2499</strong></div>
+</section>
+
+<section class="card">
+  <h2>Precisou de um serviço?</h2>
+  <p>Além das entregas, estou disponível para conversar sobre outros trabalhos:</p>
+  <div class="services">
+    <span class="tag">Retirada de entulho</span>
+    <span class="tag">Pintura</span>
+    <span class="tag">Pequenos fretes</span>
+    <span class="tag">Pequenos serviços</span>
+  </div>
+  <a class="whatsapp" href="https://wa.me/5521979025438" target="_blank" rel="noopener">FALAR PELO WHATSAPP</a>
+  <p class="small">WhatsApp: (21) 97902-5438</p>
+</section>
+
+<footer>Obrigado pela preferência. Boa refeição! ❤️</footer>
+</main>
+<script>
+const pix = "00020101021126580014br.gov.bcb.pix013600e4dd8b-5078-4fd6-813b-f90ff77404925204000053039865802BR5919DAVID DE S OLIVEIRA6013RIO DE JANEIR62070503***63040FB9";
+document.getElementById("copyPix").addEventListener("click", async () => {
+  const status = document.getElementById("copyStatus");
+  try {
+    await navigator.clipboard.writeText(pix);
+    status.textContent = "Pix copiado! Agora é só colar no app do seu banco. Obrigado pela força!";
+  } catch (e) {
+    const field = document.createElement("textarea");
+    field.value = pix; document.body.appendChild(field); field.select();
+    document.execCommand("copy"); field.remove();
+    status.textContent = "Pix copiado! Agora é só colar no app do seu banco. Obrigado pela força!";
+  }
+});
+</script>
+</body>
+</html>
